@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: pink;
+    overflow: hidden;
+}
+
+/* COMMON */
+.page {
+    display: none;
+    height: 100vh;
+    width: 100vw;
+    text-align: center;
+    position: relative;
+}
+
+.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* PAGE 1 */
+h1 {
+    font-size: 48px;
+    color: #b30059;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px;
+}
+
+#yesBtn {
+    background: #ff3366;
+    color: white;
+}
+
+#noBtn {
+    background: #555;
+    color: white;
+    position: absolute;
+}
+
+/* PAGE 2 TEXT */
+.love-text {
+    max-width: 900px;
+    font-style: italic;
+    font-weight: bold;
+    color: black;
+    font-size: 22px;
+    padding: 30px;
+    line-height: 1.6;
+}
+
+/* PAGE 3 */
+img {
+    max-width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.signature {
+    margin-top: 20px;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: bold;
+}
+
+/* HEARTS & ROSES */
+.floating {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Will you be my Valentine? 💘</h1>
+    <button id="yesBtn" onclick="startMusic(); goPage(2)">Yes 💖</button>
+    <button id="noBtn">No 😜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <div class="love-text">
+        Thank you so much dev for being a perfect handsome man in my world.
+        I can't forget that day when we finally met, the breath of yours on me
+        felt like your unspoken love, your touch on my hand felt like the touch
+        of feathers, and ooo how can i forget about that hug... felt like my soul
+        have left my body for a second. The day became unforgettable because of
+        you, because of you i can love me and of course the love for you is just
+        forever. I love you meri jaan
+    </div>
+    <button id="yesBtn" onclick="goPage(3)">Next 💞</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <img src="us.jpg" alt="Us Together">
+    <div class="signature">with love, your jilmil 💗</div>
+</div>
+
+<script>
+/* PAGE CHANGE */
+function goPage(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+}
+
+/* RUNNING NO BUTTON */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* HEARTS & ROSES */
+setInterval(() => {
+    const el = document.createElement("div");
+    el.className = "floating";
+    el.innerHTML = Math.random() > 0.5 ? "💖" : "🌹";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = 4 + Math.random() * 3 + "s";
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 7000);
+}, 300);
+function startMusic() {
+    document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
